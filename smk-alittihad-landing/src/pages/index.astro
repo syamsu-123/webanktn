@@ -1,0 +1,451 @@
+---
+import "../styles/global.css";
+const nav = [
+  { label: "Beranda", href: "#beranda" },
+  { label: "Tentang", href: "#tentang" },
+  { label: "Sambutan", href: "#sambutan" },
+  { label: "Fasilitas", href: "#fasilitas" },
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a8d9b6" />
+    <meta name="description" content="SMK Al-Ittihad Karangtengah, Cianjur. Tempat ilmu, pengalaman, dan persahabatan tumbuh bersama." />
+    <script is:inline>document.documentElement.classList.add("js", "has-smooth-scroll")</script>
+    <title>SMK Al-Ittihad — Karangtengah, Cianjur</title>
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="beranda">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <p class="eyebrow">SEKOLAH MENENGAH KEJURUAN</p>
+          <h1>SMK <em>Al-Ittihad</em></h1>
+          <p class="hero-subtitle">Belajar, bertumbuh, dan menyiapkan masa depan.</p>
+          <a class="scroll-cue" href="#tentang" aria-label="Gulir ke tentang kami">↓</a>
+        </div>
+        <span class="paper-plane" aria-hidden="true">✈</span>
+      </section>
+
+      <div class="about-story">
+      <section class="about section" id="tentang">
+        <div class="about-image"></div>
+        <div class="section-wash"></div>
+        <div class="about-copy">
+          <p class="eyebrow">MENGENAL KAMI</p>
+          <h2>Who <i>Us?</i></h2>
+          <p>Kami adalah bagian dari perjalanan SMK Al-Ittihad, tempat ilmu, pengalaman, dan persahabatan tumbuh menjadi bagian dari cerita hidup kami.</p>
+          <p>Di antara ruang kelas, tugas, tawa, dan tantangan, kami belajar bahwa sekolah bukan sekadar tempat untuk meraih nilai, tetapi juga tempat untuk mengenal diri, membangun karakter, dan mempersiapkan masa depan.</p>
+          <p>Kami mungkin akan menempuh jalan yang berbeda, tetapi kenangan dan perjalanan yang pernah kami lalui bersama akan selalu menjadi bagian dari diri kami.</p>
+        </div>
+      </section>
+      </div>
+
+      <div class="welcome-story">
+      <section class="welcome" id="sambutan">
+        <div class="welcome-photo" role="img" aria-label="Dokumentasi sambutan pimpinan pesantren"></div>
+        <article class="welcome-card">
+          <p class="eyebrow">SAMBUTAN</p>
+          <h2>KH. Kamali Abdul Ghani</h2>
+          <h3>Pimpinan Ponpes Al-Ittihad</h3>
+          <p>Assalamu’alaikum warahmatullahi wabarakatuh.</p>
+          <p>Alhamdulillahi rabbil ‘alamin, segala puji bagi Allah SWT yang telah melimpahkan rahmat dan karunia-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada Nabi Muhammad SAW, keluarga, sahabat, dan seluruh umatnya.</p>
+          <p>Anak-anakku, para siswa-siswi SMK Al-Ittihad yang saya banggakan. Perjalanan menuntut ilmu bukanlah sekadar tentang memperoleh nilai dan menyelesaikan pendidikan, melainkan tentang membentuk akhlak, menumbuhkan kedisiplinan, serta mempersiapkan diri untuk menghadapi kehidupan di masa depan.</p>
+          <p>Saya berharap seluruh siswa angkatan 25ucces dapat menjadi generasi yang berilmu, berakhlakul karimah, mandiri, dan mampu memberikan manfaat bagi agama, bangsa, serta masyarakat.</p>
+          <p>Teruslah berusaha, jangan mudah menyerah, dan tetaplah menjaga nama baik almamater di mana pun kalian berada. Ingatlah bahwa keberhasilan sejati bukan hanya diukur dari seberapa tinggi pencapaian yang diraih, tetapi juga dari seberapa besar manfaat yang dapat diberikan kepada orang lain.</p>
+          <p>Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+        </article>
+      </section>
+      </div>
+
+      <section class="campus" id="fasilitas">
+        <div class="campus-overlay">
+          <p class="eyebrow">LINGKUNGAN BELAJAR</p>
+          <h2>Ruang untuk tumbuh.<br /><i>Tempat untuk bermimpi.</i></h2>
+          <p>Menjadi bagian dari perjalanan dan cerita SMK Al-Ittihad.</p>
+        </div>
+      </section>
+
+      <section class="closing" id="kontak">
+        <p class="eyebrow">SMK AL-ITTIHAD · KARANGTENGAH</p>
+        <h2>Masa depan dimulai<br /><i>dari langkah hari ini.</i></h2>
+        <a href="mailto:info@smkalittihad.sch.id" class="button">Hubungi Kami <span>↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-nav">
+        <a class="brand" href="#beranda" aria-label="SMK Al-Ittihad beranda">
+          <img src="/images/logo-reference.jpg" alt="Logo SMK Al-Ittihad" />
+          <span>SMK AL-ITTIHAD</span>
+        </a>
+        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a class="nav-cta" href="#kontak">Hubungi Kami</a>
+        </nav>
+      </div>
+      <div class="footer-meta"><span>© 2026 SMK Al-Ittihad</span><span>Karangtengah, Cianjur</span></div>
+    </footer>
+    <script is:inline>
+      (() => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        const toggle = document.querySelector('.menu-toggle');
+        const navEl = document.querySelector('.nav-links');
+        const hero = document.querySelector('.hero');
+        const heroGlow = document.querySelector('.hero-glow');
+        const about = document.querySelector('.about');
+        const aboutStory = document.querySelector('.about-story');
+        const aboutCopy = document.querySelector('.about-copy');
+        const aboutImage = document.querySelector('.about-image');
+        const welcome = document.querySelector('.welcome');
+        const welcomePhoto = document.querySelector('.welcome-photo');
+        const welcomeStory = document.querySelector('.welcome-story');
+        const welcomeCard = document.querySelector('.welcome-card');
+        const campus = document.querySelector('.campus');
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const aboutParagraphs = [...document.querySelectorAll('.about-copy > p:not(.eyebrow)')];
+        let aboutLines = [];
+        let lastAboutRevealed = -1;
+        let lastAboutFull = false;
+        const storyParagraphs = [...document.querySelectorAll('.welcome-card p:not(.eyebrow)')];
+        let storyLines = [];
+        let lastRevealed = -1;
+        let lastFull = false;
+        const holdStart = 0.86;
+        const holdEnd = 0.96;
+        const holdPlateau = holdStart + (holdEnd - holdStart) * 0.06;
+        const storyProgress = (raw) => {
+          if (raw <= holdStart) return raw;
+          if (raw >= holdEnd) return holdPlateau + ((raw - holdEnd) / (1 - holdEnd)) * (1 - holdPlateau);
+          return holdStart + (raw - holdStart) * 0.06;
+        };
+
+        toggle?.addEventListener('click', () => {
+          const open = navEl.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        navEl?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+          navEl.classList.remove('is-open');
+          toggle?.setAttribute('aria-expanded', 'false');
+        }));
+
+        const targets = [];
+        const textTargets = [];
+        [
+          ['.hero-content > *', 180],
+          ['.about-copy > *', 150],
+          ['.welcome-card > *', 120],
+          ['.campus-overlay > *', 180],
+          ['.closing > *', 180],
+          ['footer > span', 140]
+        ].forEach(([selector, step]) => document.querySelectorAll(selector).forEach((el, index) => {
+          el.style.setProperty('--rd', `${index * step}ms`);
+          targets.push(el);
+          textTargets.push(el);
+        }));
+        ['.about-image', '.welcome-photo', '.campus'].forEach((selector, group) => document.querySelectorAll(selector).forEach((el) => {
+          el.style.setProperty('--rd', `${group * 80}ms`);
+          targets.push(el);
+        }));
+        [['.paper-plane', 520], ['.hero', 0]].forEach(([selector, delay]) => document.querySelectorAll(selector).forEach((el) => {
+          el.style.setProperty('--rd', `${delay}ms`);
+          targets.push(el);
+          if (selector === '.paper-plane') textTargets.push(el);
+        }));
+        const clearBlur = (event) => {
+          if (event.propertyName !== 'filter') return;
+          event.currentTarget.style.filter = 'none';
+          event.currentTarget.removeEventListener('transitionend', clearBlur);
+        };
+        textTargets.forEach((el) => {
+          if (el.matches('.hero h1, .hero-subtitle')) return;
+          el.addEventListener('transitionend', clearBlur);
+        });
+        ['.hero h1', '.hero-subtitle'].forEach((selector) => {
+          const el = document.querySelector(selector);
+          el?.addEventListener('transitionend', (event) => {
+            if (event.propertyName === 'opacity') el.classList.add('is-settled');
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+          targets.forEach((el) => observer.observe(el));
+        } else {
+          targets.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        let scrollToken = 0;
+        ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, () => {
+          scrollToken += 1;
+        }, { passive: true }));
+        const ease = (t) => t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+        document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+          if (reduce.matches) return;
+          const hash = link.getAttribute('href');
+          const target = hash && hash !== '#' ? document.querySelector(hash) : null;
+          if (!target) return;
+          event.preventDefault();
+          navEl?.classList.remove('is-open');
+          toggle?.setAttribute('aria-expanded', 'false');
+          const start = scrollY;
+          const end = Math.max(0, target.getBoundingClientRect().top + start);
+          const distance = end - start;
+          if (Math.abs(distance) < 2) return;
+          const duration = clamp(Math.abs(distance) * 0.65, 1000, 2200);
+          const token = ++scrollToken;
+          const startTime = performance.now();
+          const step = (now) => {
+            if (token !== scrollToken) return;
+            const progress = Math.min(1, (now - startTime) / duration);
+            scrollTo(0, start + distance * ease(progress));
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }));
+
+        let smoothY = scrollY;
+        let targetY = scrollY;
+        let aboutTop = 0;
+        let aboutHeight = 1;
+        let aboutStoryTop = 0;
+        let aboutStoryHeight = innerHeight;
+        let aboutStoryTravel = 1;
+        let aboutStoryShift = 0;
+        let campusTop = 0;
+        let campusHeight = 1;
+        let storyTop = 0;
+        let storyHeight = innerHeight;
+        let storyTravel = 1;
+        const depthAt = (top, height, range) => {
+          const progress = clamp((smoothY + innerHeight - top) / (innerHeight + height), 0, 1);
+          return (progress - 0.5) * range;
+        };
+        const measurePositions = () => {
+          aboutTop = about ? about.getBoundingClientRect().top + scrollY : 0;
+          aboutHeight = about?.offsetHeight || 1;
+          aboutStoryTop = aboutStory ? aboutStory.getBoundingClientRect().top + scrollY : 0;
+          aboutStoryHeight = aboutStory?.offsetHeight || innerHeight;
+          aboutStoryTravel = Math.max(1, aboutStoryHeight - innerHeight);
+          campusTop = campus ? campus.getBoundingClientRect().top + scrollY : 0;
+          campusHeight = campus?.offsetHeight || 1;
+          storyTop = welcomeStory ? welcomeStory.getBoundingClientRect().top + scrollY : 0;
+          storyHeight = welcomeStory?.offsetHeight || innerHeight;
+          storyTravel = Math.max(1, storyHeight - innerHeight);
+        };
+        const updateParallax = () => {
+          if (reduce.matches) {
+            [hero, heroGlow, aboutImage, welcomePhoto, campus].forEach((el) => {
+              el?.style.removeProperty('--py');
+              el?.style.removeProperty('--glow-y');
+              el?.style.removeProperty('--hero-wash-y');
+            });
+            ['--hero-title-y', '--hero-title-fade', '--hero-title-blur', '--hero-sub-y', '--hero-sub-fade', '--hero-sub-blur'].forEach((prop) => hero?.style.removeProperty(prop));
+            return;
+          }
+          const scale = innerWidth < 760 ? 0.6 : 1;
+          const titleProgress = clamp(smoothY / innerHeight, 0, 1);
+          const subProgress = clamp((smoothY - innerHeight * 0.08) / (innerHeight * 0.92), 0, 1);
+          hero?.style.setProperty('--hero-wash-y', `${clamp(smoothY * 0.05, 0, 55) * scale}px`);
+          hero?.style.setProperty('--hero-title-y', `${(-150 * titleProgress).toFixed(1)}px`);
+          hero?.style.setProperty('--hero-title-fade', (1 - titleProgress).toFixed(3));
+          hero?.style.setProperty('--hero-title-blur', `${(6 * titleProgress).toFixed(1)}px`);
+          hero?.style.setProperty('--hero-sub-y', `${(-150 * subProgress).toFixed(1)}px`);
+          hero?.style.setProperty('--hero-sub-fade', (1 - subProgress).toFixed(3));
+          hero?.style.setProperty('--hero-sub-blur', `${(6 * subProgress).toFixed(1)}px`);
+          heroGlow?.style.setProperty('--glow-y', `${clamp(smoothY * -0.05, -55, 0) * scale}px`);
+          aboutImage?.style.setProperty('--py', `${depthAt(aboutTop, aboutHeight, 36) * scale}px`);
+          welcomePhoto?.style.setProperty('--py', '0px');
+          campus?.style.setProperty('--py', `${depthAt(campusTop, campusHeight, 48) * scale}px`);
+        };
+        const splitAboutLines = () => {
+          aboutParagraphs.forEach((paragraph) => {
+            const source = paragraph.dataset.storyText || paragraph.textContent;
+            paragraph.dataset.storyText = source;
+            paragraph.textContent = '';
+            (source.match(/\S+\s*/g) || []).forEach((word) => {
+              const span = document.createElement('span');
+              span.textContent = word;
+              paragraph.appendChild(span);
+            });
+            const lines = [];
+            let lineTop = null;
+            [...paragraph.children].forEach((span) => {
+              const top = span.offsetTop;
+              if (lineTop === null || Math.abs(top - lineTop) > 2) {
+                lineTop = top;
+                lines.push('');
+              }
+              lines[lines.length - 1] += span.textContent;
+            });
+            paragraph.textContent = '';
+            lines.forEach((text) => {
+              const line = document.createElement('span');
+              line.className = 'story-line';
+              line.textContent = text;
+              paragraph.appendChild(line);
+            });
+          });
+          aboutLines = [...document.querySelectorAll('.about-copy > p:not(.eyebrow) .story-line')];
+          aboutLines.forEach((line, index) => line.style.setProperty('--line-delay', `${(index % 2) * 180}ms`));
+          lastAboutRevealed = -1;
+          lastAboutFull = false;
+        };
+        const measureAboutStory = () => {
+          if (!aboutStory || !aboutCopy || reduce.matches) return;
+          aboutCopy.style.setProperty('--about-shift', '0px');
+          aboutStoryShift = Math.max(0, aboutCopy.scrollHeight - aboutCopy.clientHeight);
+          aboutStory.style.height = `${Math.round(innerHeight + clamp(aboutStoryShift * 2.2, 900, 2200))}px`;
+        };
+        const updateAboutStory = () => {
+          if (!aboutStory || !aboutCopy) return;
+          if (reduce.matches) {
+            aboutStory.style.removeProperty('height');
+            aboutStory.style.removeProperty('--about-progress');
+            aboutStory.style.removeProperty('--about-opacity');
+            aboutCopy.style.removeProperty('--about-shift');
+            return;
+          }
+          if (!aboutStoryShift) measureAboutStory();
+          const raw = clamp((smoothY - aboutStoryTop) / aboutStoryTravel, 0, 1);
+          const progress = storyProgress(raw);
+          const groups = Math.ceil(aboutLines.length / 2);
+          const revealed = Math.min(aboutLines.length, Math.max(2, Math.ceil(progress * groups) * 2));
+          const full = raw >= holdStart;
+          if (revealed !== lastAboutRevealed || full !== lastAboutFull) {
+            aboutLines.forEach((line, index) => {
+              line.classList.toggle('is-full', full);
+              line.classList.toggle('is-revealed', !full && index < revealed);
+              line.classList.toggle('is-passed', !full && index < revealed - 4);
+              if (full || index >= revealed) line.style.removeProperty('filter');
+            });
+            lastAboutRevealed = revealed;
+            lastAboutFull = full;
+          }
+          aboutStory.style.setProperty('--about-progress', progress.toFixed(4));
+          aboutStory.style.setProperty('--about-opacity', smoothY + innerHeight > aboutStoryTop && smoothY < aboutStoryTop + aboutStoryTravel ? '1' : '0');
+          aboutCopy.style.setProperty('--about-shift', `${(-aboutStoryShift * progress).toFixed(1)}px`);
+        };
+        let storyShift = 0;
+        const splitStoryLines = () => {
+          storyParagraphs.forEach((paragraph) => {
+            const source = paragraph.dataset.storyText || paragraph.textContent;
+            paragraph.dataset.storyText = source;
+            paragraph.textContent = '';
+            (source.match(/\S+\s*/g) || []).forEach((word) => {
+              const span = document.createElement('span');
+              span.textContent = word;
+              paragraph.appendChild(span);
+            });
+            const lines = [];
+            let lineTop = null;
+            [...paragraph.children].forEach((span) => {
+              const top = span.offsetTop;
+              if (lineTop === null || Math.abs(top - lineTop) > 2) {
+                lineTop = top;
+                lines.push('');
+              }
+              lines[lines.length - 1] += span.textContent;
+            });
+            paragraph.textContent = '';
+            lines.forEach((text) => {
+              const line = document.createElement('span');
+              line.className = 'story-line';
+              line.textContent = text;
+              paragraph.appendChild(line);
+            });
+          });
+          storyLines = [...document.querySelectorAll('.welcome-card p:not(.eyebrow) .story-line')];
+          storyLines.forEach((line, index) => line.style.setProperty('--line-delay', `${(index % 3) * 90}ms`));
+          lastRevealed = -1;
+          lastFull = false;
+        };
+        const measureStory = () => {
+          if (!welcomeStory || !welcomeCard || reduce.matches) return;
+          welcomeCard.style.setProperty('--story-shift', '0px');
+          storyShift = Math.max(0, welcomeCard.scrollHeight - welcomeCard.clientHeight);
+          welcomeStory.style.height = `${Math.round(innerHeight + clamp(storyShift * 2.2, 900, 2200))}px`;
+        };
+        const updateStory = () => {
+          if (!welcomeStory || !welcomeCard) return;
+          if (reduce.matches) {
+            welcomeStory.style.removeProperty('height');
+            welcomeStory.style.removeProperty('--story-progress');
+            welcomeStory.style.removeProperty('--story-opacity');
+            welcomeCard.style.removeProperty('--story-shift');
+            return;
+          }
+          if (!storyShift) measureStory();
+          const raw = clamp((smoothY - storyTop) / storyTravel, 0, 1);
+          const progress = storyProgress(raw);
+          const groups = Math.ceil(storyLines.length / 3);
+          const revealed = Math.min(storyLines.length, Math.max(3, Math.ceil(progress * groups) * 3));
+          const full = raw >= holdStart;
+          if (revealed !== lastRevealed || full !== lastFull) {
+            storyLines.forEach((line, index) => {
+              line.classList.toggle('is-full', full);
+              line.classList.toggle('is-revealed', !full && index < revealed);
+              line.classList.toggle('is-passed', !full && index < revealed - 6);
+              if (full || index >= revealed) line.style.removeProperty('filter');
+            });
+            lastRevealed = revealed;
+            lastFull = full;
+          }
+          welcomeStory.style.setProperty('--story-progress', progress.toFixed(4));
+          welcomeStory.style.setProperty('--story-opacity', smoothY + innerHeight > storyTop && smoothY < storyTop + storyHeight ? '1' : '0');
+          welcomeCard.style.setProperty('--story-shift', `${(-storyShift * progress).toFixed(1)}px`);
+        };
+        const applyMotion = () => {
+          updateParallax();
+          updateAboutStory();
+          updateStory();
+        };
+        let motionFrame = 0;
+        const renderMotion = () => {
+          const delta = targetY - smoothY;
+          if (Math.abs(delta) > 0.05) {
+            smoothY += delta * (innerWidth < 760 ? 0.12 : 0.085);
+            applyMotion();
+            motionFrame = requestAnimationFrame(renderMotion);
+          } else {
+            smoothY = targetY;
+            applyMotion();
+            motionFrame = 0;
+          }
+        };
+        const requestMotion = () => {
+          targetY = scrollY;
+          if (reduce.matches) {
+            smoothY = targetY;
+            applyMotion();
+            return;
+          }
+          if (!motionFrame) motionFrame = requestAnimationFrame(renderMotion);
+        };
+        const refresh = () => {
+          splitAboutLines();
+          measureAboutStory();
+          splitStoryLines();
+          measureStory();
+          measurePositions();
+          applyMotion();
+        };
+        addEventListener('scroll', requestMotion, { passive: true });
+        addEventListener('resize', refresh, { passive: true });
+        reduce.addEventListener?.('change', refresh);
+        refresh();
+        document.fonts?.ready.then(refresh);
+      })();
+    </script>
+  </body>
+</html>
